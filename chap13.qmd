@@ -18,6 +18,20 @@ title: "第13章"
 
 <img src="img/video.png" alt="讲义" style="width: 24px; height: 24px;margin-right: 10px">[复合型时间序列分解预测之二：月度数据](https://www.bilibili.com/video/BV1Ry4y1v7Et/)
 
+# 《统计学》第7版13.6节复合型序列的分解预测
+
+<details>
+<summary style="cursor: pointer; font-weight: bold;">点击展开</summary>
+
+<p>如果想在新窗口打开 PDF，请点这里： <a href="img/7ed13_6.pdf" target="_blank" rel="noopener">在新标签页中查看 PDF</a></p>
+
+<iframe src="img/7ed13_6.pdf" width="100%" height="800" style="border: none;" allowfullscreen>
+  <!-- 备用内容（若浏览器不支持 iframe） -->
+  <p>你的浏览器无法嵌入 PDF，请 <a href="img/7ed13_6.pdf" target="_blank" rel="noopener">点此下载/查看 PDF</a>.</p>
+</iframe>
+
+</details>
+
 # 习题讲评
 
 <img src="img/video.png" alt="讲义" style="width: 24px; height: 24px;margin-right: 10px">[教材第13章习题讲评](https://www.bilibili.com/video/BV13c41137ym/)
