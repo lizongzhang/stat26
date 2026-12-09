@@ -39,6 +39,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-c73e22a146e553504ccbb400724ccee0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -331,7 +334,7 @@ window.Quarto = {
 </ul></li>
 <li><p>异常值检测：直接剔除判定为极端值的记录。</p>
 <ul>
-<li>基于四分位距 IQR 规则：<strong><span class="math inline">\(3 \times IQR\)</span></strong> 规则剔除极端值：<span class="math inline">\(Value &gt; Q3 + 3 \times IQR\)</span> 或 <span class="math inline">\(Value &lt; Q1 - 3 \times IQR\)</span></li>
+<li>基于四分位距 IQR 规则：<span class="math inline">\(3 \times IQR\)</span> 规则剔除极端值：<span class="math inline">\(Value &gt; Q3 + 3 \times IQR\)</span> 或 <span class="math inline">\(Value &lt; Q1 - 3 \times IQR\)</span></li>
 </ul></li>
 <li><p>定性变量分类优化：若某个分类下的个案数量 <strong>少于 20 个</strong>，必须进行合并。合并后建议每组样本数 <span class="math inline">\(&gt; 30\)</span>。保留最大的三类，其余合并为“其他”。</p>
 <ul>
@@ -389,8 +392,37 @@ window.Quarto = {
 <section id="期末汇报-第15-16周" class="level1">
 <h1>期末汇报 (第15-16周)</h1>
 <ul>
-<li><p><img src="img/link.png" style="width: 24px; height: 24px;margin-right: 10px"><a href="https://lizongzhang.github.io/stat26/casefinal.html" target="_blank">期末汇报要求</a></p></li>
-<li><p><img src="img/link.png" style="width: 24px; height: 24px;margin-right: 10px"><a href="https://lizongzhang.github.io/stat26/case.html" target="_blank">案例分析常见问题 to be updated</a></p></li>
+<li><img src="img/link.png" style="width: 24px; height: 24px;margin-right: 10px"><a href="https://lizongzhang.github.io/stat26/casefinal.html" target="_blank">期末汇报要求</a></li>
+</ul>
+<p>汇报文件提交要求：</p>
+<ul>
+<li>截止时限：2026-12-14(周一)20:00</li>
+<li>由各组组长统一上传至 QQ 群文件中的“期末汇报”文件夹</li>
+<li>提交文件及命名格式
+<ul>
+<li>汇报演示文稿，PDF文件，命名格式：小组编号+组长+班级+主题关键词.pdf，示例：1池天俊 25会计1 瑞幸.pdf</li>
+<li>Excel文件，命名格式：小组编号+组长+班级+主题关键词.xlsx</li>
+</ul></li>
+</ul>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+点击展开查看小组编号
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><a href="img/25ba.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="img/25ba.png" class="img-fluid"></a></p>
+<p><a href="img/25marketing.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="img/25marketing.png" class="img-fluid"></a></p>
+</div>
+</div>
+</div>
+<ul>
+<li><img src="img/link.png" style="width: 24px; height: 24px;margin-right: 10px"><a href="https://lizongzhang.github.io/stat26/case.html" target="_blank">案例分析常见问题 to be updated</a></li>
 </ul>
 </section>
 <section id="案例分析示例" class="level1">
@@ -917,6 +949,38 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
